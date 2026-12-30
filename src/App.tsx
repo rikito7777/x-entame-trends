@@ -123,6 +123,9 @@ export function App() {
           </div>
           <ThemeSwitch />
         </header>
+        <p style={{ margin: "10px 0 0", fontSize: "0.92rem" }}>
+          <a href={import.meta.env.BASE_URL + "tkl/"}>ニュース系TKL誘導アカウント一覧 →</a>
+        </p>
         {error ? (
           <p className="empty" role="alert">
             {error}

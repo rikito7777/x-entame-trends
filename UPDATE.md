@@ -113,3 +113,33 @@ Page には定数として無い、サイト側で追加した文言: `PAGE_SUMM
 
 - Vite の base は `/x-entame-trends/`（vite.config.ts）。リポジトリ名を変えない限り触らない。
 - トークンや秘密情報をリポジトリに入れない。push は box の `gh` ログイン（rikito7777）を使う。
+
+## 7. ニュース系TKL誘導アカウント一覧（/tkl/）
+
+公開URL: https://rikito7777.github.io/x-entame-trends/tkl/
+データ: `public/tkl.json`（画面は `public/tkl/index.html` が読み込む）。ダッシュボード本体の `public/data.json` とは独立。
+
+正本は `/workspace/tkl-news/master.json`。スキーマと追記ルールは `/workspace/tkl-news/README.md`。
+
+更新手順:
+
+```bash
+cd /workspace/tkl-news
+python3 generate_views.py          # master.json → tkl.json と page.canvas.tsx.txt
+cd /workspace/x-entame-trends
+git pull --rebase origin main
+cp /workspace/tkl-news/tkl.json public/tkl.json
+npm run build
+git add public/tkl.json
+git -c user.name=rikito7777 -c user.email=rikito7777@users.noreply.github.com commit -m "TKL一覧更新: <UPDATED_AT>"
+git push origin main
+```
+
+確認:
+
+```bash
+curl -s https://rikito7777.github.io/x-entame-trends/tkl.json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const d=JSON.parse(s);console.log(d.UPDATED_AT, d.ACCOUNTS.length)})'
+curl -s -o /dev/null -w '%{http_code}\n' https://rikito7777.github.io/x-entame-trends/tkl/
+```
+
+`public/tkl/index.html` は表示の作りを変えるとき以外は触らない。トップページのヘッダー下に /tkl/ へのリンクがある（src/App.tsx）。

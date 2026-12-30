@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f3efe6" />
+    <meta name="description" content="ニュースや速報っぽい投稿でTikTok Lite（TKL）の招待に誘導しているXアカウントの一覧。" />
+    <title>ニュース系TKL誘導アカウント一覧</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("entame-theme");
+          var theme =
+            saved === "light" || saved === "dark"
+              ? saved
+              : matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f3efe6; --paper: #fffdf8; --ink: #1a1714; --muted: #5e574e; --rule: #e2d9cc;
+        --brand: #9f2d1a; --link: #1e3a8a; --focus: #1d4e89; --hover: rgba(28, 25, 23, 0.05);
+        --warn: #92400e; --warn-bg: #fff4e5; --ok: #166534; --ok-bg: #e7f6ec;
+        --bar: #1d4e89; --bar2: #9f2d1a;
+        --sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      html[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #100e0c; --paper: #1c1916; --ink: #f6f1e8; --muted: #c4b8aa; --rule: #3a342c;
+        --brand: #f0a090; --link: #93c5fd; --focus: #93c5fd; --hover: rgba(246, 241, 232, 0.06);
+        --warn: #fcd34d; --warn-bg: #3b2a14; --ok: #86efac; --ok-bg: #143024;
+        --bar: #93c5fd; --bar2: #f0a090;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.6; }
+      a { color: var(--link); text-underline-offset: 3px; }
+      :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+      .wrap { width: min(1400px, 100%); margin: 0 auto; padding: 12px 16px 40px; }
+      header.mast { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 20px; border-top: 4px solid var(--brand); border-bottom: 1px solid var(--ink); padding: 14px 0 12px; }
+      h1 { margin: 0; font-size: clamp(1.25rem, 4vw, 1.8rem); line-height: 1.35; font-weight: 800; }
+      h2 { font-size: 1.15rem; margin: 28px 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--rule); }
+      .sub, .muted { color: var(--muted); }
+      .sub { margin: 6px 0 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+      .nav { margin: 10px 0 0; font-size: 0.92rem; }
+      .theme-switch { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; overflow: hidden; background: var(--paper); }
+      .theme-switch button { appearance: none; border: 0; background: transparent; color: var(--ink); font: inherit; min-height: 40px; padding: 6px 14px; cursor: pointer; }
+      .theme-switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+      .lead { margin: 16px 0 12px; font-weight: 600; }
+      .metrics { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+      .metrics li { background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; padding: 10px 14px; }
+      .metrics .v { font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; display: block; }
+      .metrics .l { color: var(--muted); font-size: 0.88rem; display: block; }
+      .charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .chart { background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 14px; }
+      .chart h3 { margin: 0 0 8px; font-size: 0.98rem; }
+      .bar-row { display: grid; grid-template-columns: minmax(90px, 38%) 1fr auto; gap: 8px; align-items: center; margin: 4px 0; font-size: 0.9rem; }
+      .bar-track { background: transparent; height: 14px; }
+      .bar-fill { height: 14px; background: var(--bar); border-radius: 3px; min-width: 2px; }
+      .chart.alt .bar-fill { background: var(--bar2); }
+      .controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; margin: 10px 0; }
+      .controls label { display: flex; flex-direction: column; gap: 2px; font-size: 0.85rem; color: var(--muted); }
+      select, input[type="search"] { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; min-height: 38px; padding: 4px 8px; }
+      .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; overflow: hidden; background: var(--paper); }
+      .seg button { appearance: none; border: 0; background: transparent; color: var(--ink); font: inherit; min-height: 38px; padding: 4px 14px; cursor: pointer; }
+      .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+      .table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); }
+      table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+      th, td { padding: 7px 9px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+      th { position: sticky; top: 0; background: var(--paper); white-space: nowrap; font-weight: 700; }
+      th button { all: unset; cursor: pointer; }
+      th button:focus-visible { outline: 2px solid var(--focus); }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      td.nowrap { white-space: nowrap; }
+      tbody tr:hover { background: var(--hover); }
+      .tag { display: inline-block; padding: 0 7px; border-radius: 999px; font-size: 0.8rem; white-space: nowrap; }
+      .tag.ok { color: var(--ok); background: var(--ok-bg); }
+      .tag.ng { color: var(--warn); background: var(--warn-bg); }
+      .codes { font-family: var(--mono); font-size: 0.8rem; word-break: break-all; }
+      .small { font-size: 0.82rem; color: var(--muted); }
+      ol.clusters, ul.notes { padding-left: 0; list-style: none; margin: 8px 0; }
+      ol.clusters li, ul.notes li { background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; padding: 8px 12px; margin: 6px 0; }
+      .cid { font-weight: 800; margin-right: 8px; }
+      footer { margin-top: 32px; padding-top: 12px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.88rem; }
+      @media (max-width: 720px) {
+        .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .charts { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap" id="top">
+      <header class="mast">
+        <div>
+          <h1>ニュース系TKL誘導アカウント一覧</h1>
+          <p class="sub" id="updated">読み込み中…</p>
+          <p class="nav"><a href="../">← Xトレンド ダッシュボード（日本・芸能エンタメ）</a></p>
+        </div>
+        <div class="theme-switch" role="group" aria-label="表示モード">
+          <button type="button" data-theme-btn="light">ライト</button>
+          <button type="button" data-theme-btn="dark">ダーク</button>
+        </div>
+      </header>
+      <main id="main"><p>データを読み込んでいます。</p></main>
+      <footer>
+        <p>表示内容は <a href="../tkl.json">tkl.json</a> のスナップショットです。同じ招待コードを使うアカウントは同じ運営の可能性がありますが、運営者が誰かは確認できていません。</p>
+      </footer>
+    </div>
+    <script>
+      (function () {
+        var btns = document.querySelectorAll("[data-theme-btn]");
+        function paint() {
+          var t = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+          btns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.themeBtn === t)); });
+        }
+        btns.forEach(function (b) {
+          b.addEventListener("click", function () {
+            var t = b.dataset.themeBtn;
+            document.documentElement.dataset.theme = t;
+            document.documentElement.style.colorScheme = t;
+            try { localStorage.setItem("entame-theme", t); } catch (e) {}
+            paint();
+          });
+        });
+        paint();
+      })();
+
+      (function () {
+        var main = document.getElementById("main");
+        var esc = function (s) {
+          return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+          });
+        };
+        var fmt = function (n) { return Number(n).toLocaleString("ja-JP"); };
+        var md = function (at) { return at.slice(5, 10).replace("-", "/"); };
+        var hm = function (at) { return at.slice(11, 16); };
+        var xlink = function (href, text) {
+          return '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(text) + "</a>";
+        };
+
+        fetch("../tkl.json", { cache: "no-store" })
+          .then(function (r) { if (!r.ok) throw new Error("tkl.json " + r.status); return r.json(); })
+          .then(render)
+          .catch(function () { main.innerHTML = '<p role="alert">tkl.json を読み込めませんでした。</p>'; });
+
+        function countBy(list, key) {
+          var map = {};
+          list.forEach(function (a) { var k = key(a); map[k] = (map[k] || 0) + 1; });
+          return Object.keys(map).map(function (k) { return { label: k, value: map[k] }; })
+            .sort(function (x, y) { return y.value - x.value; });
+        }
+
+        function bars(title, items, alt) {
+          var max = Math.max.apply(null, items.map(function (i) { return i.value; }).concat([1]));
+          return '<div class="chart' + (alt ? " alt" : "") + '"><h3>' + esc(title) + "</h3>" +
+            items.map(function (i) {
+              return '<div class="bar-row"><span>' + esc(i.label) + '</span><div class="bar-track"><div class="bar-fill" style="width:' +
+                (i.value / max * 100).toFixed(1) + '%"></div></div><span>' + i.value + "</span></div>";
+            }).join("") + "</div>";
+        }
+
+        function options(sel, values) {
+          sel.innerHTML = values.map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + "</option>"; }).join("");
+        }
+
+        function render(d) {
+          var A = d.ACCOUNTS || [];
+          var C = d.CLUSTERS || [];
+          document.getElementById("updated").textContent = "最終更新 " + d.UPDATED_AT + "（UPDATED_AT）";
+          document.title = "ニュース系TKL誘導アカウント一覧";
+          var confirmed = A.filter(function (a) { return a.st === "TKL確認済み"; });
+          var unconfirmed = A.filter(function (a) { return a.st === "TKL未確認"; });
+          var top = A.reduce(function (b, a) { return a.v > b.v ? a : b; }, A[0]);
+          var inCluster = A.filter(function (a) { return a.cl; }).length;
+
+          var html = "";
+          html += '<p class="lead">ニュースや速報っぽい投稿でTikTok Lite（TKL）の招待に誘導しているXアカウントの一覧。リンク先がTKLの招待ページだと確かめられたものと、確かめきれなかったものを分けて載せている。</p>';
+          html += "<p>" + esc(d.DATA_COLLECTED_AT) + " 時点で集めた " + A.length + " アカウント。うち " + confirmed.length +
+            " アカウントはリンク先がTikTok Liteの招待ページだと確認済み、" + unconfirmed.length +
+            " アカウントは誘導っぽいけどTKLかどうか確かめきれていない。同じ招待コードを使うグループは " + C.length + " 組。</p>";
+          html += '<ul class="metrics">' +
+            '<li><span class="v">' + A.length + '</span><span class="l">アカウント（12月の投稿のみ）</span></li>' +
+            '<li><span class="v">' + confirmed.length + " / " + unconfirmed.length + '</span><span class="l">TKL確認済み / 未確認</span></li>' +
+            '<li><span class="v">' + C.length + '</span><span class="l">同じ招待コードのグループ（' + inCluster + " アカウント）</span></li>" +
+            '<li><span class="v">' + fmt(top.v) + '</span><span class="l">最多表示：' + xlink("https://x.com/" + top.h, "@" + top.h) + "・" + md(top.at) + "</span></li>" +
+            "</ul>";
+
+          html += '<h2>ジャンルと経由ドメイン</h2><p class="small">アカウント数。経由ドメインは投稿から最初に飛ぶ先。</p><div class="charts">' +
+            bars("ジャンル", countBy(A, function (a) { return a.g; }), false) +
+            bars("経由ドメイン", countBy(A, function (a) { return a.dom; }), true) + "</div>";
+
+          html += '<h2>アカウント一覧</h2><p class="small" id="count"></p>' +
+            '<div class="controls">' +
+            '<div class="seg" role="group" aria-label="並び順">' +
+            '<button type="button" data-sort="date" aria-pressed="true">日付が新しい順</button>' +
+            '<button type="button" data-sort="views" aria-pressed="false">表示が多い順</button></div>' +
+            '<label>状態<select id="f-status"></select></label>' +
+            '<label>ジャンル<select id="f-genre"></select></label>' +
+            '<label>グループ<select id="f-cluster"></select></label>' +
+            '<label>経由ドメイン<select id="f-domain"></select></label>' +
+            '<label>検索<input type="search" id="f-q" placeholder="アカウント名・話題・招待コードなど" /></label>' +
+            "</div>" +
+            '<div class="table-wrap"><table><thead><tr>' +
+            '<th><button type="button" data-sort="date">投稿日時</button></th><th>アカウント</th><th>状態</th><th>話題</th><th>ジャンル</th>' +
+            '<th class="num"><button type="button" data-sort="views">表示</button></th><th class="num">いいね</th><th class="num">RT</th>' +
+            "<th>リンクの経路</th><th>招待コード</th><th>グループ</th><th>投稿</th>" +
+            '</tr></thead><tbody id="rows"></tbody></table></div>' +
+            '<p class="small">表示・いいね・RTは各アカウントの代表投稿1件の数値（計測 ' + esc(A[0].m) + " JST）。日付が新しい順では、同じ日の中は表示の多い順。</p>";
+
+          html += '<h2>同じ招待コードのグループ</h2><p class="small">同じ招待コードを使うアカウントは同じ運営の可能性があるけど、運営者が誰かは確認できていない。</p><ol class="clusters">' +
+            C.map(function (c) {
+              return '<li><span class="cid">' + esc(c.id) + "</span>" + c.accounts.length + "アカウント：" +
+                c.accounts.map(function (h) { return xlink("https://x.com/" + h, "@" + h); }).join("、") +
+                '<div class="small codes">共通コード：' + esc(c.shared_codes.join("、")) +
+                (c.shared_u_code ? "　招待先の紹介者識別子（u_code）も一致：" + esc(c.shared_u_code) : "") + "</div></li>";
+            }).join("") + "</ol>";
+
+          var R = d.RELATED_GROUPS || [];
+          if (R.length) {
+            html += '<h2>ほかに関係がありそうなもの</h2><ul class="notes">' + R.map(function (g) {
+              return "<li>" + esc(g.label) + "<div class=\"small\">" +
+                g.accounts.map(function (h) { return xlink("https://x.com/" + h, "@" + h); }).join("、") +
+                (g.shared_codes.length ? '　<span class="codes">コード：' + esc(g.shared_codes.join("、")) + "</span>" : "") + "</div></li>";
+            }).join("") + "</ul>";
+          }
+          var N = d.NOTES || [];
+          if (N.length) {
+            html += '<h2>メモ</h2><ul class="notes">' + N.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>";
+          }
+          main.innerHTML = html;
+
+          var state = { sort: "date", status: "すべて", genre: "すべて", cluster: "すべて", domain: "すべて", q: "" };
+          options(document.getElementById("f-status"), ["すべて", "TKL確認済み", "TKL未確認"]);
+          options(document.getElementById("f-genre"), ["すべて"].concat(countBy(A, function (a) { return a.g; }).map(function (x) { return x.label; })));
+          options(document.getElementById("f-cluster"), ["すべて"].concat(C.map(function (c) { return c.id; }), ["グループなし"]));
+          options(document.getElementById("f-domain"), ["すべて"].concat(countBy(A, function (a) { return a.dom; }).map(function (x) { return x.label; })));
+
+          function draw() {
+            var needle = state.q.trim().toLowerCase().replace(/^@/, "");
+            var list = A.filter(function (a) {
+              if (state.status !== "すべて" && a.st !== state.status) return false;
+              if (state.genre !== "すべて" && a.g !== state.genre) return false;
+              if (state.cluster === "グループなし" ? a.cl !== null : state.cluster !== "すべて" && a.cl !== state.cluster) return false;
+              if (state.domain !== "すべて" && a.dom !== state.domain) return false;
+              if (needle) {
+                var hay = [a.h, a.t, a.g, a.route, a.dom, a.cl || "", a.why || "", a.note || ""].concat(a.codes).join(" ").toLowerCase();
+                if (hay.indexOf(needle) < 0) return false;
+              }
+              return true;
+            });
+            var byDate = function (a, b) { return a.at < b.at ? 1 : a.at > b.at ? -1 : b.v - a.v; };
+            list.sort(state.sort === "views" ? function (a, b) { return b.v - a.v || byDate(a, b); } : byDate);
+            document.getElementById("count").textContent = list.length + " / " + A.length + " 件を表示中。";
+            document.getElementById("rows").innerHTML = list.length ? list.map(function (a) {
+              var st = a.st === "TKL確認済み"
+                ? '<span class="tag ok">確認済み</span>'
+                : '<span class="tag ng">未確認</span>' + (a.why ? '<div class="small">' + esc(a.why) + "</div>" : "");
+              return "<tr>" +
+                '<td class="nowrap">' + md(a.at) + " " + hm(a.at) + "</td>" +
+                '<td class="nowrap">' + xlink("https://x.com/" + a.h, "@" + a.h) + "</td>" +
+                "<td>" + st + "</td>" +
+                "<td>" + esc(a.t) + (a.note ? '<div class="small">' + esc(a.note) + "</div>" : "") + "</td>" +
+                '<td class="nowrap">' + esc(a.g) + "</td>" +
+                '<td class="num">' + fmt(a.v) + "</td>" +
+                '<td class="num">' + fmt(a.l) + "</td>" +
+                '<td class="num">' + fmt(a.r) + "</td>" +
+                "<td>" + esc(a.route) + "</td>" +
+                '<td class="codes">' + (a.codes.length ? esc(a.codes.join("、")) : "—") + "</td>" +
+                "<td>" + (a.cl ? esc(a.cl) : "—") + "</td>" +
+                '<td class="nowrap">' + xlink(a.url, "投稿を開く") + "</td>" +
+                "</tr>";
+            }).join("") : '<tr><td colspan="12" class="small">条件に合うアカウントはないよ。絞り込みを変えてみて。</td></tr>';
+            document.querySelectorAll("[data-sort]").forEach(function (b) {
+              if (b.tagName === "BUTTON" && b.parentElement.classList.contains("seg")) {
+                b.setAttribute("aria-pressed", String(b.dataset.sort === state.sort));
+              }
+            });
+          }
+          [["f-status", "status"], ["f-genre", "genre"], ["f-cluster", "cluster"], ["f-domain", "domain"]].forEach(function (p) {
+            document.getElementById(p[0]).addEventListener("change", function (e) { state[p[1]] = e.target.value; draw(); });
+          });
+          document.getElementById("f-q").addEventListener("input", function (e) { state.q = e.target.value; draw(); });
+          document.querySelectorAll("[data-sort]").forEach(function (b) {
+            b.addEventListener("click", function () { state.sort = b.dataset.sort; draw(); });
+          });
+          draw();
+        }
+      })();
+    </script>
+  </body>
+</html>
